@@ -28,3 +28,6 @@ Rust 1.100.0 released Nov 12; 1.100.1 Nov 27 (https://blog.rust-lang.org/2026/11
 
 ## Post-quantum distributed ecosystem — owner direction 2026-12-06
 Retire Web3 as an ecosystem descriptor. Cell, SiafuDB, GSP, Honeycomb and sibling research projects target post-quantum distributed infrastructure, local-first sovereignty and cryptographic integrity. No blockchain or token dependency is required. Distinguish architectural requirements from verified deployed capabilities; qualify hybrid encryption, signatures, key migration and downgrade resistance. Historical references and actual interoperability adapter identifiers may remain where technically necessary. Refs #38, #40, #46.
+
+### Beyond Web3 — owner positioning
+Building for a world beyond Web3. This is an ecosystem positioning statement, not a new numbered web generation or a protocol name. Engineering targets sovereign, local-first, post-quantum distributed infrastructure and generational knowledge, grounded in Ubuntu. Do not describe existing unqualified cryptographic implementations as fully post-quantum. Coordinate canonical adoption with bundu-labs/bundu-standards#186.
