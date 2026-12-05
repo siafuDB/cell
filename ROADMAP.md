@@ -16,3 +16,5 @@ Integrity fixes may proceed in parallel where compatible with the new model. No 
 ## Phase 0 reuse gate
 
 Review [ecosystem reuse assessment](docs/research/2026-12-06-ecosystem-reuse.md) before selecting dependencies or implementing storage, encryption or sync. Record source-level findings and compatibility tests in #38–40; coordinate terminology migration in #42. No dependency is approved by this inventory.
+
+Review [open architecture research](docs/research/2026-12-06-open-architecture.md) alongside internal reuse. Compare external standards and libraries on security, deletion semantics, portability, maintenance and conformance before selecting dependencies. Source-level review and executable validation remain required.
