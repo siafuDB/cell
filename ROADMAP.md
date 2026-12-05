@@ -1,0 +1,14 @@
+# Cell engineering roadmap
+
+Effective direction: 2026-12-06. Owner decisions are recorded in [architecture baseline](docs/architecture/2026-12-06-cell.md). Tracker: #33. Existing SPEC.md and validator describe the legacy prototype until separately revised; do not extend its obsolete assumptions.
+
+| Phase | Issues | Exit gate |
+|---|---|---|
+| 0 — Architecture and documentation | #34 #42 | Approved entity model, vocabulary, migration and spec proposal |
+| 1 — Integrity and lifecycle | #35 #36 #38 | Rust invariants, threat model, proof policy, deterministic tests |
+| 2 — Memory | #37 | Privacy and consent review, no identifying publication |
+| 3 — Persistence | #39 | File/database equivalence, offline recovery, deletion tests |
+| 4 — Honeycomb | #40 | Authorised replication, reconciliation, privacy and deletion contract |
+| 5 — Conformance and release | #41 | CI, fuzzing, coverage, interoperability, manual owner release |
+
+Integrity fixes may proceed in parallel where compatible with the new model. No release or migration is assumed. Update this roadmap and issue links as evidence changes. See [decision log](docs/decisions/README.md), [research](docs/research/README.md), [threat model](THREAT-MODEL.md).
