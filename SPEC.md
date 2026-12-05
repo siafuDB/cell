@@ -1,5 +1,8 @@
 # Bundu Cell (.cell)
 
+> **Architecture transition (2026-12-06):** This document describes the legacy prototype. New engineering follows the [owner-directed Cell architecture](docs/architecture/2026-12-06-cell.md) and [roadmap](ROADMAP.md). The single-record/pod model is superseded as a target; the wire specification and implementation have not yet migrated. See #33.
+
+
 **Version 0.1.0, draft.** Proposed, not adopted. Lives in the SiafuDB organisation; listed in the [Bundu standards register](https://standards.bundu.org/cell/). Scoped on the owner's instruction
 (2026-11-17, [#107](https://github.com/bundu-labs/bundu-standards/issues/107)). Nothing here is
 final until the owner approves it. Licence: CC BY 4.0 for the text, CC0 for any schema and
