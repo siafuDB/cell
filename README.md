@@ -1,5 +1,8 @@
 <div align="center">
 
+> **Architecture transition (2026-12-06):** This document describes the legacy prototype. New engineering follows the [owner-directed Cell architecture](docs/architecture/2026-12-06-cell.md) and [roadmap](ROADMAP.md). The single-record/pod model is superseded as a target; the wire specification and implementation have not yet migrated. See #33.
+
+
 # .cell
 
 **One record. Its facts, its words, its owner's signature, all in one file that cannot lie.**
