@@ -391,10 +391,10 @@ pub fn validate(cell: &Value, previous: Option<&Value>) -> Report {
             }
         }
     }
-    if let Some(h) = cell.get("cell:hash") {
-        if h.as_str() != Some(hash(cell).as_str()) {
-            r.errors.push("cell:hash does not match the content".into());
-        }
+    if let Some(h) = cell.get("cell:hash")
+        && h.as_str() != Some(hash(cell).as_str())
+    {
+        r.errors.push("cell:hash does not match the content".into());
     }
     if let Some(prev) = previous {
         if !same(cell.get("@id"), prev.get("@id")) {
