@@ -22,3 +22,6 @@ Review [open architecture research](docs/research/2026-12-06-open-architecture.m
 ## Owner-directed Rust baseline — 2026-12-06
 
 Minimum supported Rust version is 1.100 or newer, superseding 1.85. Target Rust 2024 edition. Qualify dependencies against this floor and test MSRV and latest stable when available. Do not break required CI by selecting an unavailable compiler; track manifest/toolchain migration separately. This policy supersedes older MSRV recommendations in research records.
+
+## Port-first execution — owner direction 2026-12-06
+Rust 1.100.0 released Nov 12; 1.100.1 Nov 27 (https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/). Use patched stable for development, test declared 1.100 floor. #45 coordinates ecosystem migration. Port existing parser, canonicalisation, proof and CLI incrementally into complete entity-centric Cell; retain legacy fixtures. Fix P0 integrity and lifecycle defects during port, with regression tests; no production Memory publication before privacy gates. Evaluate DropGuard for transactional staging, Allocator for bounded allocation, never type for infallible APIs, Cargo unused dependency lint and publish-age cooldown. No unsafe relaxation. Merge only green checks.
