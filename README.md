@@ -2,9 +2,8 @@
 
 > **Building for a world beyond Web3.**
 > A Bundu Foundation research project advancing sovereign, local-first, post-quantum distributed infrastructure, grounded in Ubuntu. Post-quantum protection is a design requirement; implementation guarantees are subject to qualification.
-
+>
 > **Architecture transition (2026-12-06):** This document describes the legacy prototype. New engineering follows the [owner-directed Cell architecture](docs/architecture/2026-12-06-cell.md) and [roadmap](ROADMAP.md). The single-record/pod model is superseded as a target; the wire specification and implementation have not yet migrated. See #33.
-
 
 # .cell
 
@@ -60,14 +59,14 @@ change caught. [Terminal recording (MP4, 30 s)](docs/media/tamper-demo-terminal.
 [Animated explainer (MP4, 28 s)](docs/media/tamper-demo-explainer.mp4). Then run it yourself:
 
 ```sh
-cargo install --git https://github.com/siafuDB/cell
+cargo install --git <https://github.com/siafuDB/cell>
 ```
 
 Write a draft cell, `draft.cell`:
 
 ```json
 {
-  "@context": "https://schema.org",
+  "@context": "<https://schema.org">,
   "@type": "MedicalCondition",
   "@id": "urn:cell:01JD3Q7Z8K2V5M",
   "name": "Asthma",
@@ -117,7 +116,7 @@ use siafudb_cell::{keys, render, seal, validate, verify_proof};
 fn main() {
     // One record, facts and words together.
     let draft = json!({
-        "@context": "https://schema.org",
+        "@context": "<https://schema.org">,
         "@type": "MedicalCondition",
         "@id": "urn:cell:01JD3Q7Z8K2V5M",
         "name": "Asthma",
@@ -158,7 +157,7 @@ Until the crate is published, depend on it from git:
 
 ```toml
 [dependencies]
-siafudb-cell = { git = "https://github.com/siafuDB/cell" }
+siafudb-cell = { git = "<https://github.com/siafuDB/cell"> }
 ```
 
 | Function       | What it does                                                                  |
