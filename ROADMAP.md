@@ -12,3 +12,7 @@ Effective direction: 2026-12-06. Owner decisions are recorded in [architecture b
 | 5 — Conformance and release | #41 | CI, fuzzing, coverage, interoperability, manual owner release |
 
 Integrity fixes may proceed in parallel where compatible with the new model. No release or migration is assumed. Update this roadmap and issue links as evidence changes. See [decision log](docs/decisions/README.md), [research](docs/research/README.md), [threat model](THREAT-MODEL.md).
+
+## Phase 0 reuse gate
+
+Review [ecosystem reuse assessment](docs/research/2026-12-06-ecosystem-reuse.md) before selecting dependencies or implementing storage, encryption or sync. Record source-level findings and compatibility tests in #38–40; coordinate terminology migration in #42. No dependency is approved by this inventory.
