@@ -29,10 +29,8 @@ fn cells() -> Vec<(String, Value)> {
 fn links(v: &Value, top: bool, out: &mut BTreeSet<String>) {
     match v {
         Value::Object(m) => {
-            if !top {
-                if let Some(Value::String(id)) = m.get("@id") {
-                    out.insert(id.clone());
-                }
+            if !top && let Some(Value::String(id)) = m.get("@id") {
+                out.insert(id.clone());
             }
             for (k, x) in m {
                 if !(top && k == "@id") {
