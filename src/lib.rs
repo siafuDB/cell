@@ -16,9 +16,7 @@ mod jcs;
 use std::fmt;
 
 use base64::Engine as _;
-use base64::alphabet::URL_SAFE;
-use base64::engine::DecodePaddingMode;
-use base64::engine::general_purpose::{GeneralPurpose, GeneralPurposeConfig, URL_SAFE_NO_PAD};
+use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use ed25519_dalek::{Signature, Signer as _, Verifier as _};
 pub use ed25519_dalek::{SigningKey, VerifyingKey};
 pub use jcs::number;
@@ -434,25 +432,25 @@ pub fn seal(cell: &Value, key: &SigningKey) -> Value {
     Value::Object(out)
 }
 
-/// Base64url, padded or not, as Node's `Buffer.from(s, "base64url")` reads it.
-const B64URL_ANY: GeneralPurpose = GeneralPurpose::new(
-    &URL_SAFE,
-    GeneralPurposeConfig::new().with_decode_padding_mode(DecodePaddingMode::Indifferent),
-);
-
-/// Checks the proof against the cell without its proof (the hash included). A missing or
-/// malformed proof is a failed check, not an error.
+/// Verify only the legacy Ed25519 envelope emitted by [`seal`].
+/// Success does not establish post-quantum protection or authorisation.
 pub fn verify_proof(cell: &Value, key: &VerifyingKey) -> bool {
-    let Some(proof) = cell.get("proof").filter(|p| truthy(p)) else {
+    let Some(proof) = cell.get("proof").and_then(Value::as_object) else {
         return false;
     };
+    if proof.len() != 3
+        || proof.get("type").and_then(Value::as_str) != Some("DataIntegrityProof")
+        || proof.get("cryptosuite").and_then(Value::as_str) != Some("eddsa-jcs-2022")
+    {
+        return false;
+    }
     let Some(value) = proof.get("proofValue").and_then(Value::as_str) else {
         return false;
     };
-    // The first character is the multibase prefix (`u`, base64url).
-    let mut chars = value.chars();
-    chars.next();
-    let Ok(bytes) = B64URL_ANY.decode(chars.as_str()) else {
+    let Some(encoded) = value.strip_prefix('u') else {
+        return false;
+    };
+    let Ok(bytes) = URL_SAFE_NO_PAD.decode(encoded) else {
         return false;
     };
     let Ok(sig) = Signature::from_slice(&bytes) else {
@@ -460,17 +458,6 @@ pub fn verify_proof(cell: &Value, key: &VerifyingKey) -> bool {
     };
     let rest = Value::Object(without(cell, &["proof"]));
     key.verify(canonicalize(&rest).as_bytes(), &sig).is_ok()
-}
-
-/// JavaScript truthiness of a JSON value.
-fn truthy(v: &Value) -> bool {
-    match v {
-        Value::Null => false,
-        Value::Bool(b) => *b,
-        Value::Number(n) => n.as_f64().is_some_and(|x| x != 0.0),
-        Value::String(s) => !s.is_empty(),
-        Value::Array(_) | Value::Object(_) => true,
-    }
 }
 
 /// A new Ed25519 key pair from the system's randomness.

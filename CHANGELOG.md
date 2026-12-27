@@ -8,6 +8,9 @@ All notable changes to this repository are documented here. This file follows
 
 ### Changed
 
+- Reject relabelled legacy proofs, extra unsigned proof fields and noncanonical base64url
+  in the prototype verifier (#38). Legacy verification cannot qualify a post-quantum write.
+
 - Version files set to 0.2.0, the released tag ([#14](https://github.com/siafuDB/cell/issues/14)).
 - Trunk-based ([#28](https://github.com/siafuDB/cell/issues/28)): removed `staging-version.yml` and
   `main-release.yml`, so a merge to `main` no longer tags or releases by itself. `release.yml`
