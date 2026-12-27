@@ -460,17 +460,6 @@ pub fn verify_proof(cell: &Value, key: &VerifyingKey) -> bool {
     key.verify(canonicalize(&rest).as_bytes(), &sig).is_ok()
 }
 
-/// JavaScript truthiness of a JSON value.
-fn truthy(v: &Value) -> bool {
-    match v {
-        Value::Null => false,
-        Value::Bool(b) => *b,
-        Value::Number(n) => n.as_f64().is_some_and(|x| x != 0.0),
-        Value::String(s) => !s.is_empty(),
-        Value::Array(_) | Value::Object(_) => true,
-    }
-}
-
 /// A new Ed25519 key pair from the system's randomness.
 pub fn keys() -> Result<(SigningKey, VerifyingKey), Error> {
     let mut seed = [0u8; 32];
