@@ -274,3 +274,25 @@ fn database_round_trip_jsonb_keeps_the_meaning_and_the_hash_not_the_bytes() {
         Vec::<String>::new()
     );
 }
+
+#[test]
+fn legacy_proofs_cannot_claim_another_suite_or_encoding() {
+    let original = sealed(&base());
+    for (field, value) in [
+        ("cryptosuite", json!("hybrid-v1")),
+        ("cryptosuite", Value::Null),
+        ("type", json!("UnknownProof")),
+        ("postQuantum", json!(true)),
+    ] {
+        let mut changed = original.clone();
+        changed["proof"][field] = value;
+        assert!(!verify_proof(&changed, &KEYS.1));
+    }
+    let value = original["proof"]["proofValue"].as_str().expect("proof");
+    let body = value.strip_prefix('u').expect("base64url");
+    for encoded in [format!("z{body}"), format!("{value}=="), body.to_owned()] {
+        let mut changed = original.clone();
+        changed["proof"]["proofValue"] = json!(encoded);
+        assert!(!verify_proof(&changed, &KEYS.1));
+    }
+}
