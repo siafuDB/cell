@@ -1,5 +1,10 @@
 # AGENTS.md
 
+## Effective engineering direction — 2026-12-06
+
+Read [ROADMAP.md](ROADMAP.md) and [architecture baseline](docs/architecture/2026-12-06-cell.md) first. These supersede the legacy single-record/pod architecture for all new planning. Existing SPEC.md and validator remain legacy until an approved specification PR. Maintain dated decisions in docs/decisions, research in docs/research and THREAT-MODEL.md. Link work to #33–42. Do not introduce new pod-based work or claim planned capabilities are shipped.
+
+
 Rules for AI coding agents working in `siafuDB/cell`. The enterprise rules in
 [`nyuchi/.github/AGENTS.md`](https://github.com/nyuchi/.github/blob/main/AGENTS.md) and the
 org rules in [`siafuDB/.github/AGENTS.md`](https://github.com/siafuDB/.github/blob/main/AGENTS.md)

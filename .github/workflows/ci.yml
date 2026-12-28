@@ -34,3 +34,8 @@ jobs:
         run: cargo test
       - name: Run the README's example
         run: cargo run --example quickstart
+
+      - name: Install minimum supported Rust
+        run: rustup toolchain install 1.100.0 --profile minimal
+      - name: Build and test minimum supported Rust
+        run: cargo +1.100.0 test --locked
