@@ -21,6 +21,6 @@ jobs:
   release:
     permissions:
       contents: write
-    uses: nyuchi/.github/.github/workflows/reusable-trunk-release.yml@47bfa5e30d9710db9af02b266b5370c461732a35 # main, 2026-11-28
+    uses: nyuchi/.github/.github/workflows/reusable-trunk-release.yml@3e95273a2739b94aa9809f4405ea4636233e066c # main, 2026-11-28
     with:
       bump: ${{ inputs.bump || '' }}
